@@ -1,0 +1,672 @@
+/* =====================================================================
+   SISTEMA AUTOMATIZADO DE DESLIGAMENTO SEGURO - style.css
+   Tema escuro tecnologico inspirado em centrais de monitoramento (NOC).
+   ===================================================================== */
+
+/* :root = variaveis CSS globais. Centralizamos cores e medidas aqui
+   para mudar o tema do sistema inteiro alterando uma linha. */
+:root {
+    /* --- Fundos (do mais escuro para o mais claro) --- */
+    --bg-app:         #0b1020;   /* fundo da pagina */
+    --bg-panel:       #131a2e;   /* fundo dos cards/paineis */
+    --bg-panel-2:     #182142;   /* variante mais clara */
+    --bg-elev:        #1d2748;   /* inputs e elementos elevados */
+    --border:         #1f2a48;   /* bordas sutis */
+    --border-strong:  #2b3a66;   /* bordas em foco/destaque */
+
+    /* --- Cores de texto --- */
+    --text:           #e5e7eb;   /* texto principal */
+    --text-muted:     #94a3b8;   /* texto secundario */
+    --text-muted-2:   #64748b;   /* texto bem apagado */
+
+    /* --- Cores de acento (identidade visual NOC) --- */
+    --cyan:           #22d3ee;   /* destaque principal */
+    --cyan-dark:      #0891b2;   /* hover/sombras */
+    --lime:           #a3e635;   /* alerta verde tech */
+
+    /* --- Cores semanticas (status) --- */
+    --green:          #22c55e;   /* ONLINE */
+    --yellow:         #facc15;   /* EM BACKUP */
+    --orange:         #fb923c;   /* DESLIGANDO */
+    --gray:           #64748b;   /* OFFLINE */
+    --red:            #ef4444;   /* ERRO/CRITICO */
+    --purple:         #a78bfa;   /* opcional */
+
+    /* --- Medidas do layout --- */
+    --sidebar-w:      240px;     /* largura da barra lateral */
+    --navbar-h:       64px;      /* altura da barra superior */
+
+    --radius:         12px;      /* arredondamento padrao */
+    --shadow:         0 10px 30px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-app);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    min-height: 100vh;
+}
+
+/* Fundo do body com dois "brilhos" radiais sobrepostos
+   (cyan no topo-esquerda e roxo no rodape-direita) - efeito NOC */
+body.app-body {
+    background:
+        radial-gradient(circle at 15% -10%, rgba(34,211,238,.08), transparent 40%),
+        radial-gradient(circle at 90% 110%, rgba(167,139,250,.08), transparent 45%),
+        var(--bg-app);
+}
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { color: #67e8f9; }
+
+.text-cyan       { color: var(--cyan) !important; }
+.text-muted-2    { color: var(--text-muted-2) !important; font-size: .85em; }
+.text-lime       { color: var(--lime) !important; }
+.text-red        { color: var(--red) !important; }
+.text-yellow     { color: var(--yellow) !important; }
+
+/* =====================================================================
+   LAYOUT BASE  (sidebar + main)
+   Usamos CSS Grid: a sidebar tem largura fixa, o conteudo ocupa o resto.
+   ===================================================================== */
+.app-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    min-height: 100vh;
+}
+
+.app-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0;
+}
+
+/* =====================================================================
+   SIDEBAR
+   ===================================================================== */
+.app-sidebar {
+    background: linear-gradient(180deg, #0e1428 0%, #0a0f22 100%);
+    border-right: 1px solid var(--border);
+    padding: 18px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+.app-brand-logo { width: 40px; height: 40px; }
+.app-brand-text strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 1.05rem;
+    letter-spacing: .5px;
+}
+.app-brand-text span {
+    color: var(--text-muted);
+    font-size: .8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.app-sidebar-section {
+    color: var(--text-muted-2);
+    font-size: .68rem;
+    letter-spacing: 2px;
+    padding: 14px 18px 6px;
+    text-transform: uppercase;
+}
+
+.app-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px;
+    color: var(--text-muted);
+    border-left: 3px solid transparent;
+    font-size: .95rem;
+    transition: all .15s ease;
+}
+.app-nav-item i { width: 18px; text-align: center; }
+.app-nav-item:hover {
+    background: rgba(34,211,238,.06);
+    color: var(--text);
+    border-left-color: var(--cyan-dark);
+}
+.app-nav-item.active {
+    background: rgba(34,211,238,.10);
+    color: var(--cyan);
+    border-left-color: var(--cyan);
+}
+.app-nav-danger:hover { color: var(--red); border-left-color: var(--red); }
+
+.app-sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: .8rem;
+}
+
+/* =====================================================================
+   NAVBAR
+   ===================================================================== */
+.app-navbar {
+    height: var(--navbar-h);
+    background: rgba(19,26,46,.75);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.app-navbar-left, .app-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.app-navbar-title {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: .3px;
+}
+.app-clock {
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: var(--cyan);
+    background: rgba(34,211,238,.07);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(34,211,238,.2);
+    font-size: .85rem;
+}
+.app-user { color: var(--text-muted); font-size: .9rem; }
+
+.btn-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+/* =====================================================================
+   CONTEUDO / FOOTER
+   ===================================================================== */
+.app-content {
+    padding: 24px;
+    flex: 1;
+}
+.app-footer {
+    border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: .82rem;
+}
+.app-flash { margin: 16px 24px 0; }
+
+/* =====================================================================
+   PAINEIS GENERICOS
+   ===================================================================== */
+.panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+.panel-title {
+    margin: 0 0 16px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.panel-title i { color: var(--cyan); }
+
+
+/* =====================================================================
+   CARDS DO DASHBOARD
+   ===================================================================== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.kpi-card {
+    background: linear-gradient(135deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.kpi-card .kpi-icon {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    font-size: 2.2rem;
+    opacity: .25;
+}
+.kpi-card .kpi-label {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: 1.5px;
+}
+.kpi-card .kpi-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    margin-top: 8px;
+    font-family: 'Consolas', monospace;
+}
+.kpi-card .kpi-hint { color: var(--text-muted-2); font-size: .8rem; margin-top: 4px; }
+
+.kpi-card.kpi-online   { border-left-color: var(--green); }
+.kpi-card.kpi-online   .kpi-icon { color: var(--green); }
+.kpi-card.kpi-offline  { border-left-color: var(--gray); }
+.kpi-card.kpi-offline  .kpi-icon { color: var(--gray); }
+.kpi-card.kpi-alerta   { border-left-color: var(--orange); }
+.kpi-card.kpi-alerta   .kpi-icon { color: var(--orange); }
+.kpi-card.kpi-total    { border-left-color: var(--cyan); }
+.kpi-card.kpi-total    .kpi-icon { color: var(--cyan); }
+
+/* =====================================================================
+   GRID DE LINHAS (graficos + tabelas)
+   ===================================================================== */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+@media (max-width: 992px) {
+    .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   TABELAS
+   ===================================================================== */
+.table-tech {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text);
+    font-size: .92rem;
+}
+.table-tech thead th {
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: .72rem;
+    letter-spacing: 1.5px;
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+}
+.table-tech tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+.table-tech tbody tr:hover { background: rgba(34,211,238,.04); }
+.table-tech tbody tr:last-child td { border-bottom: 0; }
+.table-tech .ip-mono {
+    font-family: 'Consolas', monospace;
+    color: var(--cyan);
+}
+.table-tech .actions { display: flex; gap: 6px; }
+
+/* =====================================================================
+   BADGES DE STATUS
+   ===================================================================== */
+.badge-status, .badge-energia {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.badge-online    { background: rgba(34,197,94,.12);  color: #4ade80; border-color: rgba(34,197,94,.35); }
+.badge-backup    { background: rgba(250,204,21,.12); color: #facc15; border-color: rgba(250,204,21,.4); }
+.badge-shutting  { background: rgba(251,146,60,.15); color: #fb923c; border-color: rgba(251,146,60,.4); }
+.badge-offline   { background: rgba(100,116,139,.18); color: #94a3b8; border-color: rgba(100,116,139,.4); }
+
+.badge-energia-normal { background: rgba(34,197,94,.10);  color: #4ade80; border-color: rgba(34,197,94,.3); }
+.badge-energia-queda  { background: rgba(239,68,68,.12);  color: #f87171; border-color: rgba(239,68,68,.4); }
+.badge-energia-ok     { background: rgba(34,211,238,.10); color: var(--cyan); border-color: rgba(34,211,238,.3); }
+
+/* =====================================================================
+   BADGES DE PRIORIDADE (1=criticissimo ... 5=baixa)
+   ===================================================================== */
+.badge-prio {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: .75rem;
+    font-weight: 700;
+    font-family: 'Consolas', monospace;
+}
+.prio-1 { background: rgba(239,68,68,.2);  color: #f87171; }
+.prio-2 { background: rgba(251,146,60,.2); color: #fb923c; }
+.prio-3 { background: rgba(250,204,21,.2); color: #facc15; }
+.prio-4 { background: rgba(34,211,238,.2); color: var(--cyan); }
+.prio-5 { background: rgba(100,116,139,.2); color: #94a3b8; }
+
+/* =====================================================================
+   LEDS animados de status (efeito de "pulse" como em equipamentos reais)
+   ===================================================================== */
+.led {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gray);
+    box-shadow: 0 0 0 0 currentColor;
+}
+.led-online   { background: var(--green);  color: var(--green);  animation: led-pulse 2.2s infinite; }
+.led-backup   { background: var(--yellow); color: var(--yellow); animation: led-pulse 1s infinite; }
+.led-shutting { background: var(--orange); color: var(--orange); animation: led-pulse .5s infinite; }
+.led-offline  { background: var(--gray);   color: var(--gray); }
+
+/* Animacao do LED: o "halo" cresce e some, criando o efeito de pulso */
+@keyframes led-pulse {
+    0%   { box-shadow: 0 0 0 0 currentColor; }
+    70%  { box-shadow: 0 0 0 8px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* =====================================================================
+   CARDS DA TELA DE MONITORAMENTO
+   ===================================================================== */
+.monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+.monitor-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+.monitor-card.is-online   { border-left: 4px solid var(--green); }
+.monitor-card.is-backup   { border-left: 4px solid var(--yellow); }
+.monitor-card.is-shutting { border-left: 4px solid var(--orange); }
+.monitor-card.is-offline  { border-left: 4px solid var(--gray); opacity: .85; }
+
+.monitor-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.monitor-card-title {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+.monitor-card-ip {
+    font-family: 'Consolas', monospace;
+    color: var(--cyan);
+    font-size: .85rem;
+}
+.monitor-card-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: .82rem;
+    margin-bottom: 12px;
+}
+.monitor-card-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.monitor-card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.monitor-card .progress {
+    background: rgba(255,255,255,.05);
+    height: 6px;
+    margin-bottom: 12px;
+}
+.monitor-card .progress-bar { background: var(--yellow); transition: width .5s linear; }
+
+/* =====================================================================
+   FORMULARIOS
+   ===================================================================== */
+.form-tech label {
+    color: var(--text-muted);
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    display: block;
+}
+.form-tech .form-control,
+.form-tech .form-select {
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.form-tech .form-control:focus,
+.form-tech .form-select:focus {
+    background: var(--bg-elev);
+    color: var(--text);
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 .2rem rgba(34,211,238,.18);
+}
+.form-tech .form-text { color: var(--text-muted-2); }
+
+/* =====================================================================
+   BOTOES UTILITARIOS
+   ===================================================================== */
+.btn-cyan {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+    color: #0b1020;
+    border: 0;
+    font-weight: 600;
+}
+.btn-cyan:hover { color: #0b1020; filter: brightness(1.1); }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover { background: var(--bg-elev); color: var(--text); }
+
+/* =====================================================================
+   TELA DE LOGIN
+   Tela separada do layout principal, com grid pattern de fundo (tecno)
+   ===================================================================== */
+.login-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(ellipse at top, rgba(34,211,238,.10), transparent 60%),
+        radial-gradient(ellipse at bottom, rgba(167,139,250,.08), transparent 55%),
+        var(--bg-app);
+    position: relative;
+    overflow: hidden;
+}
+/* Grade tecnologica no fundo do login (dois linear-gradient se cruzando
+   formam uma grade 40x40px). O mask-image desbota as bordas. */
+.login-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(34,211,238,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+.login-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: var(--shadow);
+}
+.login-card .login-brand {
+    text-align: center;
+    margin-bottom: 24px;
+}
+.login-card .login-brand img { width: 72px; height: 72px; margin-bottom: 8px; }
+.login-card h1 {
+    color: var(--cyan);
+    font-size: 1.5rem;
+    margin: 4px 0;
+    letter-spacing: 1px;
+}
+.login-card .login-sub {
+    color: var(--text-muted);
+    font-size: .85rem;
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.login-info {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: .82rem;
+    text-align: center;
+}
+.login-info code { color: var(--cyan); }
+
+/* =====================================================================
+   TIMELINE DE EVENTOS
+   ===================================================================== */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+    padding: 10px 0 10px 26px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    font-size: .9rem;
+}
+.timeline li:last-child { border-bottom: 0; }
+.timeline li::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 16px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34,211,238,.15);
+}
+.timeline li.evt-queda::before     { background: var(--red);    box-shadow: 0 0 0 3px rgba(239,68,68,.15); }
+.timeline li.evt-backup::before    { background: var(--yellow); box-shadow: 0 0 0 3px rgba(250,204,21,.15); }
+.timeline li.evt-shutting::before  { background: var(--orange); box-shadow: 0 0 0 3px rgba(251,146,60,.15); }
+.timeline li.evt-offline::before   { background: var(--gray);   box-shadow: 0 0 0 3px rgba(100,116,139,.15); }
+.timeline li.evt-religar::before   { background: var(--green);  box-shadow: 0 0 0 3px rgba(34,197,94,.15); }
+.timeline .timeline-time {
+    color: var(--text-muted-2);
+    font-family: 'Consolas', monospace;
+    font-size: .78rem;
+    margin-right: 8px;
+}
+.timeline .timeline-srv { color: var(--cyan); font-weight: 600; }
+
+/* =====================================================================
+   ANIMACOES UTEIS
+   ===================================================================== */
+.fade-in { animation: fade-in .35s ease both; }
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.shake { animation: shake .4s ease both; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+/* =====================================================================
+   RESPONSIVO - em telas menores que 992px:
+   - O grid vira coluna unica
+   - A sidebar fica fora da tela (left:-100%) e entra com .open via JS
+   ===================================================================== */
+@media (max-width: 991.98px) {
+    .app-shell { grid-template-columns: 1fr; }
+    .app-sidebar {
+        position: fixed;
+        left: -100%;              /* escondida fora da tela */
+        width: 80%;
+        max-width: 320px;
+        z-index: 50;
+        transition: left .25s ease;
+    }
+    .app-sidebar.open { left: 0; }  /* aberta quando o botao for clicado */
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-app); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan-dark); }

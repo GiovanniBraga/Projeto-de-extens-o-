@@ -1,0 +1,24 @@
+# Dependências
+/vendor/
+node_modules/
+
+# Configurações locais / sensíveis
+*.local
+.env
+.env.*
+
+# Logs
+*.log
+error_log
+
+# Arquivos de SO / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Temporários
+*.tmp
+*.bak
+~$*
